@@ -1,0 +1,75 @@
+1. JavaSE application to generate an Electricity bill   (use if-else-if ladder). The inputs are old
+reading and current reading, and generate the bill by following  slabs/ranges: Scan the
+inputs using the Scanner class
+0-50: Rs 1
+50-100: Rs2
+100-200: Rs 3
+200-400: Rs 4
+&amp;gt;400: Rs 5
+example if the number of units is 120, then the consumption charge is
+(50*1)+(50*2)+(20*3)= Rs 210
+[Hint scan old reading and New reading , if(units&lt;=50) {System.out.println(&quot;charge
+is&quot;+units*1);} do all other conditions]
+
+PROGRAM: 
+  
+package Com.space;
+
+import java.util.Scanner;
+
+public class Current_bill {
+
+    public static void main(String[] args) {
+        int units, price = 0;
+        Scanner s = new Scanner(System.in);
+
+        System.out.println("Enter old meter reading: ");
+        int old_reading = s.nextInt();
+        s.nextLine();
+        System.out.println("Enter new meter reading: ");
+        int new_reading = s.nextInt();
+        s.nextLine();
+        if (new_reading < old_reading) {
+            System.out.println("Invalid readings: New reading cannot be less than old reading.");
+            s.close();
+            return;
+        }
+
+        int x = new_reading - old_reading;
+
+        if (x > 400) {
+            units = x - 400;
+            price += units * 5;
+            x -= units;
+        }
+        if (x > 200) {
+            units = x - 200;
+            price += units * 4;
+            x -= units;
+        }
+        if (x > 100) {
+            units = x - 100;
+            price += units * 3;
+            x -= units;
+        }
+        if (x > 50) {
+            units = x - 50;
+            price += units * 2;
+            x -= units;
+        }
+        if (x <= 50) {
+            units = x;
+            price += units * 1;
+        }
+
+        System.out.println("Current bill =  " + price);
+
+        s.close();
+    }
+}
+OUTPUT:
+Enter old meter reading: 
+4000
+Enter new meter reading: 
+4120
+Current bill =  210
