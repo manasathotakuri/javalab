@@ -1,0 +1,57 @@
+2. JavaSE application to make a Simple Calculator using switch...case should be able to add,
+subtract, multiply, and divide two numbers. Scan the two numbers and operator using the
+Scanner class.
+
+PROGRAM :
+package Com.space;
+
+import java.util.Scanner;
+
+public class Simple_calculator {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+     Scanner s=new Scanner(System.in);
+     System.out.println("enter 2 numbers");
+    int x=s.nextInt();
+    int y=s.nextInt();
+    System.out.println(" choose a operation 1.addition  2.subtraction  3.multiplication  4.division");
+   
+    System.out.println("enter option");
+    int ca=s.nextInt();
+    switch (ca)
+    {
+    	case 1:
+    		int a=x+y;
+    		System.out.println("addition of 2 numbers=" +a);
+    		break;
+    	case 2:
+    		int b=x-y;
+    		System.out.println("substraction of 2 numbers=" +b);
+    		break;
+    	case 3:
+    		int c=x*y;
+    		System.out.println("multiplication of 2 numbers=" +c);
+    		break;
+    	case 4:
+    		int d=x/y;
+    		System.out.println("division of 2 numbers=" +d);
+    		break;
+    	default:
+    		System.out.println("choose valid operator");
+    		
+    }
+	}
+
+}
+OUTPUT :
+enter 2 numbers
+3
+9
+ choose a operation 1.addition  2.subtraction  3.multiplication  4.division
+enter option
+3
+multiplication of 2 numbers=27
+
+
+
